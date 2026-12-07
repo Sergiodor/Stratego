@@ -165,6 +165,52 @@
   #help-ok-btn:hover {
     background: #c0392b;
   }
+  @media (max-width: 600px) {
+    #help-modal { padding: 8px; }
+    #help-content {
+      padding: 14px 12px;
+      max-height: calc(100vh - 16px);
+      max-height: calc(100dvh - 16px);
+      border-width: 2px;
+    }
+    #help-content h2 { font-size: 17px; margin-bottom: 12px; }
+    .help-table { margin-bottom: 14px; }
+    .help-table thead { display: none; }
+    .help-table, .help-table tbody { display: block; }
+    .help-table tr {
+      display: grid;
+      grid-template-columns: 34px 36px 1fr auto;
+      align-items: center;
+      column-gap: 8px;
+      padding: 8px 4px;
+      border-bottom: 1px solid #0f3460;
+    }
+    .help-table td,
+    .help-table td:first-child,
+    .help-table td:nth-child(2),
+    .help-table td:nth-child(3),
+    .help-table td:nth-child(4) {
+      width: auto;
+      padding: 0;
+      border: none;
+    }
+    .help-table td:nth-child(2) img { width: 28px; height: 28px; display: block; margin: 0 auto; }
+    .help-table td:nth-child(4) {
+      background: #0f3460;
+      border-radius: 10px;
+      padding: 1px 8px;
+      font-size: 12px;
+    }
+    .help-table td:nth-child(4)::before { content: '×'; opacity: .7; margin-right: 1px; }
+    .help-table td:nth-child(5) {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.4;
+      opacity: .9;
+    }
+    #help-ok-btn { width: 100%; padding: 12px; font-size: 15px; }
+  }
   .waiting-timer {
     display: inline-block;
     animation: pulse-timer 1.5s ease-in-out infinite;
