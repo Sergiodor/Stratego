@@ -57,6 +57,111 @@
     background: #e94560;
     color: #fff;
   }
+  #help-btn {
+    position: absolute;
+    right: 110px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #0f3460;
+    color: #ccc;
+    border: 1px solid #0f3460;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  #help-btn:hover {
+    background: #e94560;
+    color: #fff;
+    border-color: #e94560;
+  }
+  #help-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #help-modal.show {
+    display: flex;
+  }
+  #help-content {
+    background: #16213e;
+    border: 3px solid #0f3460;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    width: 100%;
+  }
+  #help-content h2 {
+    margin-bottom: 20px;
+    color: #e94560;
+    text-align: center;
+  }
+  .help-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }
+  .help-table th,
+  .help-table td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #0f3460;
+  }
+  .help-table th {
+    background: #0f3460;
+    font-weight: bold;
+    color: #e94560;
+  }
+  .help-table td:first-child {
+    font-weight: bold;
+    text-align: center;
+    width: 60px;
+  }
+  .help-table td:nth-child(2) {
+    text-align: center;
+    width: 50px;
+    font-size: 20px;
+  }
+  .help-table td:nth-child(3) {
+    font-weight: bold;
+    width: 120px;
+  }
+  .help-table td:nth-child(4) {
+    text-align: center;
+    width: 50px;
+  }
+  #help-ok-btn {
+    display: block;
+    margin: 0 auto;
+    padding: 10px 30px;
+    background: #e94560;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  #help-ok-btn:hover {
+    background: #c0392b;
+  }
   .waiting-timer {
     display: inline-block;
     animation: pulse-timer 1.5s ease-in-out infinite;
@@ -343,6 +448,7 @@
     .captured-list { max-height: 160px; }
     #status-bar { font-size: 14px; padding: 8px 6px; }
     #lang-switcher button { padding: 3px 7px; font-size: 11px; }
+    #help-btn { right: 90px; width: 24px; height: 24px; font-size: 14px; }
     .combat-fig { width: 60px; height: 60px; }
     .combat-figures { gap: 14px; }
     #combat-box { padding: 18px 14px; min-width: 240px; }
@@ -366,6 +472,7 @@
 
 <div id="status-bar">
   <span id="status-text">Connecting...</span>
+  <button id="help-btn" onclick="showHelp()" title="Game Rules">?</button>
   <div id="lang-switcher">
     <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
     <button id="lang-ua" onclick="setLang('ua')">UA</button>
@@ -414,6 +521,110 @@
       <div class="combat-fig" id="combat-defender"></div>
     </div>
     <div id="combat-result-text"></div>
+  </div>
+</div>
+
+<div id="help-modal">
+  <div id="help-content">
+    <h2>Stratego - Game Rules & Figures</h2>
+    <table class="help-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Icon</th>
+          <th>Name</th>
+          <th>Count</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>B</td>
+          <td><img src="/images/stratego-bomb.svg" width="32" height="32" alt="Bomb"></td>
+          <td>Bomb</td>
+          <td>6</td>
+          <td>Immovable; any piece attacking a Bomb is removed from the game, unless the attacking piece was a Miner</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td><img src="/images/stratego-marshal.svg" width="32" height="32" alt="Marshal"></td>
+          <td>Marshal</td>
+          <td>1</td>
+          <td>Most powerful piece, but vulnerable to capture by an attacking Spy</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><img src="/images/stratego-general.svg" width="32" height="32" alt="General"></td>
+          <td>General</td>
+          <td>1</td>
+          <td>Second most powerful piece</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><img src="/images/stratego-colonel.svg" width="32" height="32" alt="Colonel"></td>
+          <td>Colonel</td>
+          <td>2</td>
+          <td>High-ranking officer piece</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><img src="/images/stratego-major.svg" width="32" height="32" alt="Major"></td>
+          <td>Major</td>
+          <td>3</td>
+          <td>Mid-ranking officer piece</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><img src="/images/stratego-captain.svg" width="32" height="32" alt="Captain"></td>
+          <td>Captain</td>
+          <td>4</td>
+          <td>Junior officer piece</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><img src="/images/stratego-lieutenant.svg" width="32" height="32" alt="Lieutenant"></td>
+          <td>Lieutenant</td>
+          <td>4</td>
+          <td>Junior officer piece</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><img src="/images/stratego-sergeant.svg" width="32" height="32" alt="Sergeant"></td>
+          <td>Sergeant</td>
+          <td>4</td>
+          <td>Non-commissioned officer piece</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><img src="/images/stratego-miner.svg" width="32" height="32" alt="Miner"></td>
+          <td>Miner</td>
+          <td>5</td>
+          <td>Can defuse (capture) Bombs</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><img src="/images/stratego-scout.svg" width="32" height="32" alt="Scout"></td>
+          <td>Scout</td>
+          <td>8</td>
+          <td>Can move any distance in a horizontal or vertical straight line without leaping over pieces or lakes; can move and attack in the same turn</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td><img src="/images/stratego-spy.svg" width="32" height="32" alt="Spy"></td>
+          <td>Spy</td>
+          <td>1</td>
+          <td>Weakest piece, captured by any other attacking piece, but an attacking Spy can capture the Marshal</td>
+        </tr>
+        <tr>
+          <td>F</td>
+          <td><img src="/images/stratego-flag.svg" width="32" height="32" alt="Flag"></td>
+          <td>Flag</td>
+          <td>1</td>
+          <td>Immovable; capturing the opponent's Flag wins the game</td>
+        </tr>
+      </tbody>
+    </table>
+    <button id="help-ok-btn" onclick="hideHelp()">OK</button>
   </div>
 </div>
 
@@ -538,6 +749,14 @@ function setLang(lang) {
 
 function updateStaticLabels() {
   document.querySelector('#combat-box h2').textContent = t('combat');
+}
+
+function showHelp() {
+  document.getElementById('help-modal').classList.add('show');
+}
+
+function hideHelp() {
+  document.getElementById('help-modal').classList.remove('show');
 }
 
 const CELL = 50;
